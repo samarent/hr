@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <link rel="icon" href="data:,">
+    <title>دوامي — الحضور الذكي</title>
+    <link rel="stylesheet" href="styles.css?v=5">
+  </head>
+  <body>
+    <main class="login-page" id="loginPage">
+      <section class="login-story" aria-label="عن دوامي">
+        <div class="story-glow story-glow-one" aria-hidden="true"></div>
+        <div class="story-glow story-glow-two" aria-hidden="true"></div>
+        <a class="login-brand" href="#" aria-label="دوامي">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M8 5h5v5H8zM19 5h5v5h-5zM8 16h5v5H8zM19 16h5v5h-5zM8 27h5v-5H8zM19 27h5v-5h-5z"/><path d="m14 14 3 3 7-7"/></svg>
+          </span>
+          <span><strong>دوامي</strong><small>الحضور الذكي</small></span>
+        </a>
+        <div class="story-copy">
+          <span class="story-pill"><span></span> حضور أسهل. يوم أفضل.</span>
+          <h1>وقتك مهم،<br><span>وحضورك صار أذكى.</span></h1>
+          <p>تابع دوامك وسجّل حضورك بثقة، من دون بصمة أو إجراءات معقدة.</p>
+          <div class="story-features">
+            <div><span class="feature-check">✓</span><span>تسجيل سريع برمز QR متجدد</span></div>
+            <div><span class="feature-check">✓</span><span>تحقق من موقع العمل بكل وضوح</span></div>
+            <div><span class="feature-check">✓</span><span>خصوصيتك أولاً، دائماً</span></div>
+          </div>
+        </div>
+        <div class="story-summary" aria-hidden="true">
+          <span class="summary-orbit orbit-one"></span><span class="summary-orbit orbit-two"></span>
+          <div class="story-summary-head"><span class="summary-check">✓</span><span><strong>يومك يسير كما ينبغي</strong><small>نظرة سريعة على دوامك</small></span><span class="summary-live"><i></i> مباشر</span></div>
+          <div class="story-summary-stats"><div><small>ساعات هذا الأسبوع</small><strong>٣٢ <span>ساعة</span></strong></div><div><small>حالة اليوم</small><strong class="story-on-time">على الوقت <i></i></strong></div></div>
+          <div class="story-progress"><span></span></div>
+          <div class="story-summary-foot"><span>الأحد</span><span>الإثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span></div>
+        </div>
+        <div class="story-footer"><span>حل عملي لإدارة الحضور</span><span>خصوصية بلا بصمة</span></div>
+      </section>
+
+      <section class="login-panel" aria-labelledby="loginTitle">
+        <div class="login-form-wrap">
+          <div class="mobile-login-brand">
+            <span class="brand-mark" aria-hidden="true">د</span><strong>دوامي</strong>
+          </div>
+          <span class="login-eyebrow">مرحباً بعودتك</span>
+          <h2 id="loginTitle">تسجيل الدخول</h2>
+          <p class="login-subtitle">أدخل بيانات حسابك للوصول إلى مساحة العمل.</p>
+          <form id="loginForm" novalidate>
+            <label class="login-label" for="loginUsername">اسم المستخدم</label>
+            <div class="login-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2z"/></svg>
+              <input class="login-input" id="loginUsername" name="username" type="text" autocomplete="username" placeholder="أدخل اسم المستخدم" required>
+            </div>
+            <div class="password-label-row"><label class="login-label" for="loginPassword">كلمة المرور</label><button class="forgot-link" id="forgotPassword" type="button">نسيت كلمة المرور؟</button></div>
+            <div class="login-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>
+              <input class="login-input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required>
+              <button class="password-toggle" id="togglePassword" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <label class="remember-row"><input id="rememberMe" type="checkbox"><span class="custom-checkbox" aria-hidden="true"></span><span>تذكرني على هذا الجهاز</span></label>
+            <p class="login-error" id="loginError" role="alert" aria-live="polite" hidden></p>
+            <button class="login-submit" type="submit"><span>دخول إلى حسابي</span><span aria-hidden="true">←</span></button>
+          </form>
+          <div class="demo-credentials"><span class="demo-info" aria-hidden="true">i</span><div><strong>حسابات تجريبية</strong><span>مدير: <bdi>admin</bdi><span class="credential-dot">·</span> موظف: <bdi>demo</bdi><span class="credential-dot">·</span> كلمة المرور: <bdi>123456</bdi></span></div></div>
+          <div class="login-security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg><span>مساحة عملك، مرتبة وواضحة</span></div>
+          <p class="login-disclaimer">نسخة تجريبية للاستخدام المحلي؛ لا تستخدم كلمة مرور حقيقية.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="app-shell" id="appShell" hidden>
+      <aside class="sidebar" aria-label="القائمة الرئيسية">
+        <a class="brand" href="#home" aria-label="دوامي، الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M8 5h5v5H8zM19 5h5v5h-5zM8 16h5v5H8zM19 16h5v5h-5zM8 27h5v-5H8zM19 27h5v-5h-5z"/><path d="m14 14 3 3 7-7"/></svg>
+          </span>
+          <span><strong>دوامي</strong><small>الحضور الذكي</small></span>
+        </a>
+
+        <div class="nav-label">القائمة</div>
+        <nav class="main-nav">
+          <button class="nav-item is-active" data-view="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+            <span>الرئيسية</span>
+          </button>
+          <button class="nav-item" data-view="records">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg>
+            <span>سجل الحضور</span>
+          </button>
+          <button class="nav-item" id="employeesNav" data-view="employees" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6"/></svg>
+            <span>الموظفون</span>
+          </button>
+          <button class="nav-item" id="stationNav" data-view="station" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-2zM14 18h2v2h-2z"/></svg>
+            <span>رمز الموقع</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-note">
+            <span class="privacy-icon" aria-hidden="true">✓</span>
+            <div><strong>خصوصيتك محفوظة</strong><p>لا نستخدم بصمة أو وجهك.</p></div>
+          </div>
+          <button class="profile-button" id="logoutButton" type="button" aria-label="تسجيل الخروج">
+            <span class="avatar" id="profileAvatar">ع</span>
+            <span class="profile-copy"><strong id="profileName">أحمد العتيبي</strong><small id="profileRole">موظف</small></span>
+            <span class="logout-label">خروج <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">د</span><strong>دوامي</strong></div>
+          <div class="breadcrumbs"><span>مساحة العمل</span><span class="crumb-slash">/</span><strong id="pageCrumb">الرئيسية</strong></div>
+          <div class="topbar-actions">
+            <span class="live-pill"><span class="live-dot"></span> متصل</span>
+            <button class="mobile-logout-button" id="mobileLogoutButton" type="button" aria-label="تسجيل الخروج">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+              <span>خروج</span>
+            </button>
+            <button class="icon-button" type="button" aria-label="الإشعارات">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+              <i></i>
+            </button>
+          </div>
+        </header>
+
+        <section class="view is-visible" id="homeView">
+          <div class="page-heading">
+            <div><p class="eyebrow" id="todayLabel">اليوم</p><h1>صباح الخير، <span id="greetingName">أحمد</span> <span class="wave" aria-hidden="true">👋</span></h1><p class="muted">جاهز ليوم عمل مثمر؟ سجّل حضورك بسهولة وأمان.</p></div>
+            <div class="date-chip"><span class="date-icon" aria-hidden="true">▦</span><span id="todayDate"></span></div>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span class="summary-icon mint" aria-hidden="true">◷</span>
+              <div><p>ساعات العمل هذا الأسبوع</p><strong>٣٢ <small>ساعة</small></strong><span class="summary-foot">من أصل ٤٠ ساعة</span></div>
+              <div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="summary-card">
+              <span class="summary-icon violet" aria-hidden="true">✓</span>
+              <div><p>أيام الحضور هذا الشهر</p><strong id="monthlyDays">١٨ <small>يوم</small></strong><span class="summary-foot">معدل الالتزام ممتاز</span></div>
+              <span class="trend-badge">↑ ٨٪</span>
+            </article>
+            <article class="summary-card">
+              <span class="summary-icon peach" aria-hidden="true">⌁</span>
+              <div><p>التأخير هذا الشهر</p><strong>٠ <small>دقيقة</small></strong><span class="summary-foot">أحسنت، استمر!</span></div>
+              <span class="trend-badge">ممتاز</span>
+            </article>
+          </div>
+
+          <div class="home-grid">
+            <article class="attendance-card">
+              <div class="card-heading">
+                <div><span class="card-kicker">تسجيل اليوم</span><h2>حضورك اليوم</h2></div>
+                <span class="status-badge" id="todayStatus"><i></i> لم تسجل الحضور</span>
+              </div>
+              <div class="clock-panel">
+                <div class="clock-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p>الوقت الحالي</p>
+                <strong class="clock-time" id="liveClock">--:--</strong>
+                <span class="clock-date" id="clockDate"></span>
+                <div class="shift-line"><span></span> دوامك يبدأ الساعة ٠٨:٠٠ صباحاً</div>
+              </div>
+              <div class="punch-row">
+                <div class="punch-info"><span class="punch-symbol check-in">↙</span><div><strong id="punchActionLabel">تسجيل الحضور</strong><small id="punchActionHint">امسح رمز QR الخاص بموقع العمل</small></div></div>
+                <button class="primary-button" id="openScannerButton" type="button"><span>فتح الماسح</span><span aria-hidden="true">←</span></button>
+              </div>
+              <div class="punch-row secondary-punch">
+                <div class="punch-info"><span class="punch-symbol check-out">↗</span><div><strong>موقع العمل</strong><small id="officeLabel">مكتب الرياض · ضمن نطاق الموقع</small></div></div>
+                <span class="location-indicator" id="locationIndicator"><i></i> التحقق عند التسجيل</span>
+              </div>
+            </article>
+
+            <article class="side-card">
+              <div class="card-heading"><div><span class="card-kicker">آخر نشاط</span><h2>سجل اليوم</h2></div><button class="text-button" data-view="records" type="button">عرض السجل <span aria-hidden="true">←</span></button></div>
+              <div class="today-timeline" id="todayTimeline">
+                <div class="empty-timeline"><span class="empty-icon">◷</span><strong>لا توجد حركات بعد</strong><p>ستظهر هنا تفاصيل حضورك وانصرافك.</p></div>
+              </div>
+              <div class="work-location">
+                <span class="location-pin" aria-hidden="true">⌖</span>
+                <div><strong>مكتب الرياض</strong><small>نطاق التحقق: ٥٠٠ متر</small></div>
+                <span class="location-ok">مُعتمد</span>
+              </div>
+              <div class="week-strip" id="weekStrip" aria-label="الحضور خلال الأسبوع"></div>
+            </article>
+          </div>
+          <p class="prototype-note"><span aria-hidden="true">ⓘ</span> نسخة تجريبية: تُحفظ السجلات والإعدادات في هذا المتصفح فقط.</p>
+        </section>
+
+        <section class="view" id="recordsView">
+          <div class="page-heading">
+            <div><p class="eyebrow">متابعة الوقت</p><h1>سجل الحضور</h1><p class="muted">تفاصيل تسجيلات الحضور والانصراف المحفوظة على هذا الجهاز.</p></div>
+            <button class="outline-button" id="exportButton" type="button"><span aria-hidden="true">↓</span> تنزيل السجل</button>
+          </div>
+          <article class="table-card">
+            <div class="table-toolbar"><div><strong>حركات الدوام</strong><span id="recordCount">٠ حركة</span></div><span class="month-filter" id="recordMonth"></span></div>
+            <div class="table-scroll"><table><thead><tr><th>التاريخ</th><th>الحركة</th><th>الوقت</th><th>الموقع</th><th>الحالة</th></tr></thead><tbody id="recordsTable"></tbody></table></div>
+            <div class="empty-records" id="emptyRecords"><span class="empty-icon">▤</span><strong>لا يوجد سجل حتى الآن</strong><p>ابدأ بمسح رمز الموقع لتسجيل حضورك.</p></div>
+          </article>
+        </section>
+
+        <section class="view" id="employeesView">
+          <div class="page-heading">
+            <div><p class="eyebrow">إدارة الفريق</p><h1>الموظفون</h1><p class="muted">أنشئ حسابات الموظفين وأدر بيانات الدخول الخاصة بهم.</p></div>
+            <button class="primary-button" id="openAddEmployee" type="button"><span aria-hidden="true">＋</span> إضافة موظف</button>
+          </div>
+          <div class="employee-summary">
+            <article class="employee-stat-card"><span class="employee-stat-icon">♙</span><div><small>إجمالي الحسابات</small><strong id="employeeCount">٠</strong></div></article>
+            <article class="employee-stat-card"><span class="employee-stat-icon active-stat">✓</span><div><small>حسابات نشطة</small><strong id="activeEmployeeCount">٠</strong></div></article>
+          </div>
+          <article class="table-card employees-table-card">
+            <div class="table-toolbar"><div><strong>قائمة الموظفين</strong><span>إدارة الحسابات والصلاحيات</span></div><span class="month-filter">موظفون</span></div>
+            <div class="table-scroll"><table><thead><tr><th>الموظف</th><th>اسم المستخدم</th><th>تاريخ الإضافة</th><th>الحالة</th></tr></thead><tbody id="employeesTable"></tbody></table></div>
+            <div class="empty-records" id="emptyEmployees"><span class="empty-icon">♙</span><strong>لا يوجد موظفون بعد</strong><p>أضف أول موظف لبدء إدارة الفريق.</p></div>
+          </article>
+          <p class="prototype-note"><span aria-hidden="true">ⓘ</span> صلاحيات الإدارة تجريبية في هذا المتصفح؛ لا تُخزّن كلمات مرور حقيقية هنا.</p>
+        </section>
+
+        <section class="view" id="stationView">
+          <div class="page-heading">
+            <div><p class="eyebrow">إدارة نقطة الحضور</p><h1>رمز موقع العمل</h1><p class="muted">اعرض الرمز للموظفين ليمسحوه عند تسجيل الحضور أو الانصراف.</p></div>
+            <span class="live-pill"><span class="live-dot"></span> يتجدد تلقائياً</span>
+          </div>
+          <div class="station-grid">
+            <article class="station-card">
+              <div class="card-heading"><div><span class="card-kicker">رمز متجدد</span><h2>مكتب الرياض</h2></div><span class="station-live"><i></i> مباشر</span></div>
+              <p class="station-copy">يتغير الرمز كل ٣٠ ثانية. اطلب من الموظف مسحه من داخل تطبيق دوامي.</p>
+              <div class="qr-frame"><canvas id="stationQr" width="232" height="232" aria-label="رمز QR متجدد للحضور"></canvas></div>
+              <div class="qr-expiry"><span>يتغير خلال</span><strong id="qrCountdown">٣٠ ثانية</strong></div>
+              <div class="station-location"><span class="location-pin" aria-hidden="true">⌖</span><div><strong>التحقق من الموقع مُفعّل</strong><small id="stationCoordinates">نطاق التحقق: ٥٠٠ متر</small></div><span class="enabled-check">✓</span></div>
+            </article>
+            <article class="settings-card">
+              <span class="card-kicker">إعدادات الموقع</span><h2>نطاق التحقق الجغرافي</h2><p class="muted">تُستخدم إحداثيات الموقع لمقارنة قرب الموظف من المكتب عند التسجيل.</p>
+              <label class="field-label" for="officeName">اسم الموقع</label><input class="field-input" id="officeName" value="مكتب الرياض" maxlength="40">
+              <div class="field-pair"><div><label class="field-label" for="officeLat">خط العرض</label><input class="field-input" id="officeLat" inputmode="decimal" value="24.7136"></div><div><label class="field-label" for="officeLon">خط الطول</label><input class="field-input" id="officeLon" inputmode="decimal" value="46.6753"></div></div>
+              <label class="field-label" for="officeRadius">نطاق القبول (متر)</label><input class="field-input" id="officeRadius" type="number" min="50" max="5000" step="50" value="500">
+              <button class="outline-button full-button" id="useMyLocation" type="button"><span aria-hidden="true">⌖</span> استخدام موقعي للمكتب</button>
+              <button class="primary-button full-button save-location" id="saveLocation" type="button">حفظ إعدادات الموقع</button>
+              <p class="settings-footnote">لا يتم تخزين موقع الموظف بعد إتمام التحقق. يتطلب التحقق إذناً صريحاً من المتصفح.</p>
+            </article>
+          </div>
+          <p class="prototype-note"><span aria-hidden="true">ⓘ</span> للعرض التجريبي فقط: الرمز يُولّد محلياً. يلزم خادم موثوق لمشاركة رموز آمنة بين أجهزة مختلفة.</p>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="scannerModal" hidden>
+      <section class="scanner-dialog" role="dialog" aria-modal="true" aria-labelledby="scannerTitle">
+        <button class="modal-close" id="closeScanner" type="button" aria-label="إغلاق">×</button>
+        <span class="scanner-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-2zM14 18h2v2h-2z"/></svg>
+        </span>
+        <h2 id="scannerTitle">امسح رمز الموقع</h2>
+        <p class="muted">وجّه الكاميرا نحو رمز QR الظاهر في مكتبك. لن تُسجّل الحركة إلا بعد التحقق من موقعك.</p>
+        <div class="camera-view" id="cameraView"><video id="cameraVideo" playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder"><span class="scan-frame" aria-hidden="true"></span><span>الكاميرا جاهزة للمسح</span></div></div>
+        <p class="scanner-message" id="scannerMessage" role="status" aria-live="polite">يلزم السماح باستخدام الكاميرا لبدء المسح.</p>
+        <button class="primary-button full-button" id="startCamera" type="button">تشغيل الكاميرا</button>
+        <div class="scanner-divider"><span>أو أدخل الرمز يدوياً</span></div>
+        <form class="manual-code-form" id="manualCodeForm"><input class="field-input" id="manualCode" autocomplete="off" spellcheck="false" placeholder="مثال: DAWAMI-XXXXXX" aria-label="رمز QR"><button class="outline-button" type="submit">تحقق</button></form>
+        <button class="demo-scan-button" id="demoScan" type="button">استخدام رمز العرض على هذا الجهاز</button>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="employeeModal" hidden>
+      <section class="employee-dialog" role="dialog" aria-modal="true" aria-labelledby="employeeModalTitle">
+        <button class="modal-close" id="closeEmployeeModal" type="button" aria-label="إغلاق">×</button>
+        <span class="scanner-icon employee-modal-icon" aria-hidden="true">＋</span>
+        <h2 id="employeeModalTitle">إضافة موظف جديد</h2>
+        <p class="muted">أدخل بيانات الموظف وحدد كلمة مرور أولية لحسابه.</p>
+        <form id="employeeForm" novalidate>
+          <label class="field-label" for="employeeName">الاسم الكامل</label>
+          <input class="field-input" id="employeeName" name="name" autocomplete="name" maxlength="80" placeholder="مثال: سارة محمد" required>
+          <label class="field-label" for="employeeUsername">اسم المستخدم</label>
+          <input class="field-input" id="employeeUsername" name="username" autocomplete="off" maxlength="24" placeholder="أحرف إنجليزية وأرقام" required>
+          <p class="field-hint">3 إلى 24 حرفاً: أحرف إنجليزية أو أرقام أو . _ -</p>
+          <label class="field-label" for="employeePassword">كلمة المرور الأولية</label>
+          <input class="field-input" id="employeePassword" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="6 أحرف أو أرقام على الأقل" required>
+          <p class="employee-form-error" id="employeeFormError" role="alert" aria-live="polite" hidden></p>
+          <div class="employee-form-actions"><button class="outline-button" id="cancelAddEmployee" type="button">إلغاء</button><button class="primary-button" type="submit">إنشاء الحساب</button></div>
+        </form>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=5" defer></script>
+  </body>
+</html>
