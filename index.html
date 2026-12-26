@@ -19,7 +19,7 @@
           <button class="nav-item" data-section="watchlist"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>قائمتي</span></button>
         </nav>
         <div class="sidebar-bottom">
-          <div class="market-status"><span class="status-dot"></span><div><small>السوق مفتوح</small><strong id="marketClock">09:41:32 EDT</strong></div></div>
+          <div class="market-status"><span class="status-dot"></span><div><small>توقيت نيويورك</small><strong id="marketClock">—</strong></div></div>
           <button class="profile"><span class="avatar">س</span><span><strong>حساب المتداول</strong><small>نسخة برو</small></span><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
       </aside>
@@ -28,9 +28,9 @@
         <header class="topbar">
           <button class="mobile-menu" id="mobileMenu" aria-label="القائمة">☰</button>
           <div class="ticker-strip" aria-label="مؤشرات السوق">
-            <div class="ticker-item"><span>S&amp;P 500</span><strong>5,973.14</strong><em class="up">+0.62%</em></div>
-            <div class="ticker-item"><span>NASDAQ</span><strong>19,257.45</strong><em class="up">+0.84%</em></div>
-            <div class="ticker-item"><span>DOW</span><strong>43,221.55</strong><em class="down">-0.11%</em></div>
+            <div class="ticker-item"><span>SPY · S&amp;P 500 ETF</span><strong id="indexSpy">—</strong><em id="indexSpyChange">—</em></div>
+            <div class="ticker-item"><span>QQQ · Nasdaq-100 ETF</span><strong id="indexQqq">—</strong><em id="indexQqqChange">—</em></div>
+            <div class="ticker-item"><span>DIA · Dow ETF</span><strong id="indexDia">—</strong><em id="indexDiaChange">—</em></div>
           </div>
           <div class="top-actions">
             <button class="icon-button" id="searchButton" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></button>
@@ -40,7 +40,7 @@
 
         <div class="content">
           <section class="page-head">
-            <div><p class="eyebrow"><span></span> تصنيف لحظي حسب النشاط والحركة السوقية</p><h1>فرص السوق الآن</h1></div>
+            <div><p class="eyebrow"><span></span> تصنيف لحظي حسب النشاط والحركة السوقية</p><h1>فرص السوق الآن</h1><span class="data-status demo" id="dataStatus">بيانات تجريبية — بانتظار إعداد Finnhub</span></div>
             <div class="head-actions">
               <button class="outline-button" id="refreshButton"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>تحديث</button>
               <button class="primary-button" id="alertButton"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>تنبيه جديد</button>
@@ -58,10 +58,10 @@
           </section>
 
           <section class="stats-grid">
-            <article class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/></svg></div><div><small>إجمالي السيولة اللحظية</small><strong id="totalVolume">$2.84B</strong></div><em class="up">+18.4%</em></article>
-            <article class="stat-card"><div class="stat-icon amber"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div><div><small>أسهم عليها أخبار</small><strong>32</strong></div><em class="up">+12 اليوم</em></article>
-            <article class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/></svg></div><div><small>اختراقات صاعدة</small><strong>5</strong></div><em class="up">فوق المتوسط</em></article>
-            <article class="stat-card"><div class="stat-icon red"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.1"/></svg></div><div><small>تنبيهات نشطة</small><strong id="activeAlerts">7</strong></div><em>راقب الحركة</em></article>
+            <article class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/></svg></div><div><small>حجم تداول الأسهم المتابعة</small><strong id="totalVolume">—</strong></div><em>آخر ساعة</em></article>
+            <article class="stat-card"><div class="stat-icon amber"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div><div><small>أخبار للأسهم المتابعة</small><strong id="newsCount">0</strong></div><em>حسب Finnhub</em></article>
+            <article class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/></svg></div><div><small>اختراقات صاعدة</small><strong id="breakoutCount">0</strong></div><em>الأسهم المتابعة</em></article>
+            <article class="stat-card"><div class="stat-icon red"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.1"/></svg></div><div><small>تنبيهات خلال الجلسة</small><strong id="activeAlerts">0</strong></div><em>على هذا الجهاز</em></article>
           </section>
 
           <section class="dashboard-grid">
@@ -73,10 +73,11 @@
               <div class="panel-head"><div><p>اندفاع السوق</p><h2>نبض السيولة</h2></div><button class="panel-menu" aria-label="المزيد">•••</button></div>
               <div class="flow-ring"><div class="ring"><div><strong id="flowScore">78</strong><span>قوة السيولة</span></div></div></div>
               <div class="flow-bars">
-                <div><span>شراء مؤسساتي</span><strong>68%</strong><i><b style="width:68%"></b></i></div>
-                <div><span>حجم غير اعتيادي</span><strong>54%</strong><i><b class="orange" style="width:54%"></b></i></div>
-                <div><span>زخم قصير المدى</span><strong>82%</strong><i><b class="green" style="width:82%"></b></i></div>
+                <div><span>اندفاع حجم التداول</span><strong id="flowScoreLabel">—</strong><i><b id="flowScoreBar" style="width:0%"></b></i></div>
+                <div><span>أسهم بحجم غير معتاد</span><strong id="unusualVolumeLabel">—</strong><i><b class="orange" id="unusualVolumeBar" style="width:0%"></b></i></div>
+                <div><span>الأسهم المتابعة الصاعدة</span><strong id="positiveStocksLabel">—</strong><i><b class="green" id="positiveStocksBar" style="width:0%"></b></i></div>
               </div>
+              <p class="flow-note">تقدير لحركة الحجم للأسهم المعروضة، وليس قياساً مباشراً لتدفقات المؤسسات.</p>
             </article>
           </section>
 
