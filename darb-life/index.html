@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>درب الحياة | رفيق رحلتك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20352c;
+      --muted: #78837b;
+      --green: #2f664c;
+      --green-dark: #234b39;
+      --paper: #f5f3ed;
+      --card: #fffefa;
+      --line: #e9e7df;
+      --orange: #e59a5b;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    button { font: inherit; }
+
+    .page {
+      width: min(100% - 40px, 1060px);
+      margin: 0 auto;
+      padding: 28px 0 42px;
+    }
+
+    .topbar, .brand, .live, .section-heading, .weather-place, .weather-main, .weather-meta, .metric-label, .track-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar { justify-content: space-between; margin-bottom: 24px; }
+    .brand { gap: 11px; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      color: white;
+      background: var(--green);
+      border-radius: 14px;
+      place-items: center;
+    }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand-name { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.15; }
+    .brand-caption { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .live { gap: 8px; color: var(--green); font-size: 12px; font-weight: 600; }
+    .live-dot { width: 8px; height: 8px; background: #64a479; border-radius: 50%; }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 245px;
+      overflow: hidden;
+      align-items: center;
+      padding: 34px 40px;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(20, 45, 34, .2), rgba(20, 45, 34, .92)),
+        url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1800&q=85") center 48% / cover;
+      border-radius: 24px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 500px; }
+    .eyebrow { margin: 0 0 9px; color: #d3e2d4; font-size: 13px; font-weight: 500; }
+    .hero h1 { margin: 0; font-size: clamp(29px, 4vw, 42px); line-height: 1.35; }
+    .hero-copy { margin: 8px 0 0; color: #e2e8e1; font-size: 15px; }
+
+    .section-heading { justify-content: space-between; margin: 28px 0 14px; }
+    .section-heading h2 { margin: 0; font-size: 17px; font-weight: 700; }
+    .today-label { color: var(--muted); font-size: 12px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      min-height: 158px;
+      padding: 19px 20px;
+      background: var(--card);
+      border: 1px solid rgba(32, 53, 44, .045);
+      border-radius: 18px;
+      box-shadow: 0 5px 20px rgba(37, 46, 37, .035);
+    }
+    .metric-label { gap: 9px; color: var(--muted); font-size: 13px; font-weight: 500; }
+    .metric-icon {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      color: var(--green);
+      background: #edf3ec;
+      border-radius: 11px;
+      place-items: center;
+    }
+    .metric-icon svg { width: 17px; height: 17px; }
+    .metric-value { margin: 18px 0 0; font-size: 29px; font-weight: 700; line-height: 1; direction: ltr; text-align: right; }
+    .metric-unit { margin-right: 5px; color: var(--muted); font-size: 13px; font-weight: 500; }
+    .metric-note { margin: 9px 0 0; color: #9aa198; font-size: 11px; }
+
+    .lower-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 14px; margin-top: 14px; }
+    .weather-card { min-height: 206px; }
+    .weather-place { gap: 6px; color: var(--muted); font-size: 12px; }
+    .weather-place svg { width: 15px; height: 15px; }
+    .weather-main { justify-content: space-between; margin-top: 17px; }
+    .weather-temp { font-size: 40px; font-weight: 600; line-height: 1; direction: ltr; }
+    .weather-desc { margin-top: 7px; color: var(--muted); font-size: 13px; }
+    .weather-symbol { color: #e8a34f; }
+    .weather-symbol svg { width: 52px; height: 52px; }
+    .weather-meta { gap: 22px; margin-top: 18px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .weather-meta span { color: var(--muted); font-size: 12px; }
+    .weather-meta strong { margin-right: 5px; color: var(--ink); font-weight: 600; }
+    .weather-status { margin-top: 15px; color: var(--muted); font-size: 12px; }
+    .text-button { padding: 0; color: var(--green); background: none; border: 0; cursor: pointer; font-weight: 600; }
+    .text-button:hover { color: var(--green-dark); }
+
+    .track-card { display: flex; min-height: 206px; flex-direction: column; justify-content: space-between; }
+    .track-summary { margin-top: 16px; color: var(--muted); font-size: 13px; }
+    .track-actions { gap: 9px; margin-top: 17px; }
+    .primary-button, .stop-button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .primary-button { color: white; background: var(--green); border: 1px solid var(--green); }
+    .primary-button:hover { background: var(--green-dark); }
+    .stop-button { color: #8d5140; background: #fff5f0; border: 1px solid #f3ddd2; }
+    .primary-button:active, .stop-button:active { transform: translateY(1px); }
+    .primary-button svg, .stop-button svg { width: 16px; height: 16px; }
+    .track-message { min-height: 17px; margin: 9px 0 0; color: var(--muted); font-size: 11px; }
+    .feature-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; margin-top: 14px; }
+    .feature-card { min-width: 0; padding: 21px; }
+    .feature-title { margin: 0; font-size: 17px; font-weight: 700; }
+    .feature-copy { margin: 5px 0 16px; color: var(--muted); font-size: 12px; }
+    .route-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 14px; }
+    .field-label { display: grid; gap: 5px; color: var(--muted); font-size: 12px; }
+    .field-input {
+      width: 140px;
+      min-height: 40px;
+      padding: 7px 10px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+    }
+    .route-readouts { display: flex; flex: 1; flex-wrap: wrap; gap: 14px; }
+    .route-readout { display: grid; gap: 2px; color: var(--muted); font-size: 11px; }
+    .route-readout strong { color: var(--ink); font-size: 15px; font-weight: 600; }
+    .route-map { height: 260px; overflow: hidden; background: #edf1e9; border-radius: 14px; }
+    .map-placeholder { display: grid; min-height: 260px; padding: 20px; color: var(--muted); font-size: 13px; text-align: center; place-items: center; }
+    .map-attribution { margin: 8px 0 0; color: var(--muted); font-size: 10px; }
+    .feature-list { display: grid; gap: 11px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .check-item { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 13px; }
+    .check-item input { width: 17px; height: 17px; accent-color: var(--green); }
+    .safety-actions { display: grid; gap: 10px; margin-top: 16px; }
+    .reminder-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; color: var(--muted); font-size: 12px; }
+    .reminder-row .field-input { width: 90px; min-height: 36px; }
+    .reminder-message, .share-message { min-height: 18px; margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+    .history-list { display: grid; gap: 8px; margin-top: 14px; }
+    .history-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 11px 12px; background: #f7f7f2; border-radius: 11px; font-size: 12px; }
+    .history-item strong { font-weight: 600; }
+    .history-empty { color: var(--muted); font-size: 12px; }
+    .secondary-button { min-height: 38px; padding: 0 13px; color: var(--green); background: #edf3ec; border: 1px solid #e0eadf; border-radius: 10px; cursor: pointer; font-weight: 600; }
+    .danger-button { color: #8d5140; background: #fff5f0; border-color: #f3ddd2; }
+    .footer { margin-top: 24px; color: #a0a49d; font-size: 11px; text-align: center; }
+
+    @media (max-width: 700px) {
+      .page { width: min(100% - 28px, 520px); padding-top: 19px; }
+      .hero { min-height: 220px; padding: 26px 23px; border-radius: 20px; background-position: 45% center; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .card { padding: 16px; border-radius: 16px; }
+      .stats .card:first-child, .stats .card:last-child { grid-column: span 2; min-height: 139px; }
+      .metric-value { margin-top: 14px; font-size: 27px; }
+      .lower-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+      .weather-card, .track-card { min-height: 190px; }
+      .feature-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+      .feature-card { padding: 17px; }
+      .route-map { height: 230px; }
+      .map-placeholder { min-height: 230px; }
+    }
+    @media (max-width: 380px) {
+      .live { font-size: 11px; }
+      .weather-meta { gap: 12px; }
+      .track-actions { align-items: stretch; }
+      .primary-button, .stop-button { flex: 1; padding-inline: 8px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 6-10 4 6 3-4 5 8H3Z"/><path d="m12 15 2 4"/></svg>
+        </div>
+        <div>
+          <p class="brand-name">درب الحياة</p>
+          <p class="brand-caption">رفيقك في كل خطوة</p>
+        </div>
+      </div>
+      <div class="live"><span class="live-dot"></span><span>جاهز للمغامرة</span></div>
+    </header>
+
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="hero-content">
+        <p class="eyebrow">خذ نفسًا عميقًا، والطريق لك</p>
+        <h1 id="welcome-title">كل خطوة تحكي حكاية</h1>
+        <p class="hero-copy">ابدأ رحلتك اليوم، ودع الطبيعة تقودك.</p>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>ملخص رحلتك</h2>
+      <span class="today-label" id="today-label">اليوم</span>
+    </div>
+
+    <section class="stats" aria-label="ملخص الرحلة">
+      <article class="card">
+        <div class="metric-label">
+          <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          الوقت والتاريخ
+        </div>
+        <p class="metric-value" id="clock" aria-live="off">--:--</p>
+        <p class="metric-note" id="date-label">جارٍ تحميل التاريخ…</p>
+      </article>
+      <article class="card">
+        <div class="metric-label">
+          <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M5 17l3-7 4 4 3-8 4 11"/></svg></span>
+          المسافة المقطوعة
+        </div>
+        <p class="metric-value"><span id="distance">0.00</span><span class="metric-unit">كم</span></p>
+        <p class="metric-note">تُحدّث تلقائيًا أثناء التتبع</p>
+      </article>
+      <article class="card">
+        <div class="metric-label">
+          <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4-3 5-3 9a3 3 0 0 0 6 0c0-2-1-3-1-3 4 2 6 5 4 9a7 7 0 0 1-13-3c0-4 3-8 7-12Z"/></svg></span>
+          السعرات المحروقة
+        </div>
+        <p class="metric-value"><span id="calories">0</span><span class="metric-unit">سعرة</span></p>
+        <p class="metric-note">تقدير تقريبي للمشي (70 كجم)</p>
+      </article>
+      <article class="card">
+        <div class="metric-label">
+          <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/><path d="M5 20h14"/></svg></span>
+          الارتفاع عن سطح البحر
+        </div>
+        <p class="metric-value"><span id="altitude">--</span><span class="metric-unit">م</span></p>
+        <p class="metric-note">مجموع الصعود: <span id="elevation-gain">0</span> م</p>
+      </article>
+    </section>
+
+    <section class="lower-grid" aria-label="الطقس وتتبع الرحلة">
+      <article class="card weather-card">
+        <div class="metric-label">
+          <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2m0 14v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M3 12h2m14 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+          حالة الطقس
+        </div>
+        <div class="weather-main">
+          <div>
+            <div class="weather-place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="location">موقعك الحالي</span></div>
+            <div class="weather-temp" id="temperature">--°</div>
+            <div class="weather-desc" id="weather-description">حدّد موقعك لمعرفة الطقس</div>
+          </div>
+          <div class="weather-symbol" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="29" cy="17" r="8"/><path d="M29 3v3m0 22v3m14-14h-3M18 17h-3m24-10-2 2M21 25l-2 2M39 25l-2-2"/></svg>
+          </div>
+        </div>
+        <div class="weather-meta">
+          <span>الرطوبة<strong id="humidity">--%</strong></span>
+          <span>الرياح<strong id="wind">-- كم/س</strong></span>
+        </div>
+        <p class="weather-status" id="weather-status"><button class="text-button" id="weather-button" type="button">استخدم موقعي لعرض الطقس</button></p>
+      </article>
+
+      <article class="card track-card">
+        <div>
+          <div class="metric-label">
+            <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 18 5-5 4 3 7-8"/><path d="M14 8h6v6"/></svg></span>
+            تتبع المسار
+          </div>
+          <p class="track-summary" id="track-summary">ابدأ التتبع لقياس مسافتك وسعراتك.</p>
+        </div>
+        <div>
+          <div class="track-actions">
+            <button class="primary-button" id="start-button" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5a1 1 0 0 1 1.53-.85l9 5.5a1 1 0 0 1 0 1.7l-9 5.5A1 1 0 0 1 8 16.5v-11Z"/></svg>
+              ابدأ التتبع
+            </button>
+            <button class="stop-button" id="stop-button" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+              إنهاء
+            </button>
+          </div>
+          <p class="track-message" id="track-message" role="status"></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="feature-grid" aria-label="أدوات الهايكنج">
+      <article class="card feature-card route-card">
+        <h2 class="feature-title">خريطة المسار والوقت</h2>
+        <p class="feature-copy">سجّل موقعك أثناء التتبع وحدد مسافة رحلتك المخططة لمعرفة المتبقي ووقت الوصول التقريبي.</p>
+        <div class="route-controls">
+          <label class="field-label" for="planned-distance">
+            مسافة الرحلة المخططة (كم)
+            <input class="field-input" id="planned-distance" type="number" min="0.1" step="0.1" placeholder="مثال: 8">
+          </label>
+          <div class="route-readouts" aria-live="polite">
+            <span class="route-readout">المدة<strong id="elapsed-time">00:00:00</strong></span>
+            <span class="route-readout">الوتيرة<strong id="pace">-- د/كم</strong></span>
+            <span class="route-readout">المتبقي<strong id="remaining-distance">-- كم</strong></span>
+            <span class="route-readout">الوصول المتوقع<strong id="arrival-time">--:--</strong></span>
+          </div>
+        </div>
+        <div class="route-map" id="route-map" aria-label="خريطة مسار الهايكنج">
+          <div class="map-placeholder" id="map-placeholder">ستظهر الخريطة وموقعك عند بدء التتبع.</div>
+        </div>
+        <p class="map-attribution">الخريطة © OpenStreetMap contributors</p>
+      </article>
+
+      <article class="card feature-card">
+        <h2 class="feature-title">سجل الرحلات</h2>
+        <p class="feature-copy">تُحفظ ملخصات الرحلات على هذا الجهاز فقط.</p>
+        <div class="history-list" id="history-list" aria-live="polite"></div>
+        <button class="secondary-button danger-button" id="clear-history" type="button">مسح السجل</button>
+        <p class="share-message" id="history-message" role="status"></p>
+      </article>
+
+      <article class="card feature-card">
+        <h2 class="feature-title">تجهيزات السلامة</h2>
+        <p class="feature-copy">ضع علامة على ما جهزته قبل الانطلاق.</p>
+        <ul class="feature-list" id="checklist">
+          <li><label class="check-item"><input type="checkbox" data-check="water"> ماء ووجبة خفيفة</label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="first-aid"> حقيبة إسعافات أولية</label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="navigation"> خريطة أو بوصلة</label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="power"> هاتف مشحون وبطارية احتياطية</label></li>
+        </ul>
+        <div class="reminder-row">
+          <label for="reminder-interval">تذكير بالاستراحة كل</label>
+          <select class="field-input" id="reminder-interval">
+            <option value="30">30 دقيقة</option>
+            <option value="45">45 دقيقة</option>
+            <option value="60">60 دقيقة</option>
+          </select>
+        </div>
+        <p class="reminder-message" id="reminder-message" role="status">ستظهر التذكيرات هنا أثناء الرحلة.</p>
+        <div class="safety-actions">
+          <button class="secondary-button" id="share-location" type="button">مشاركة موقعي للطوارئ</button>
+        </div>
+        <p class="share-message" id="share-message" role="status"></p>
+      </article>
+    </section>
+
+    <footer class="footer">استمتع بالطريق، وخذ ما يكفيك من الماء.</footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const clockElement = document.getElementById("clock");
+    const dateElement = document.getElementById("date-label");
+    const todayElement = document.getElementById("today-label");
+    const distanceElement = document.getElementById("distance");
+    const caloriesElement = document.getElementById("calories");
+    const altitudeElement = document.getElementById("altitude");
+    const elevationGainElement = document.getElementById("elevation-gain");
+    const trackMessage = document.getElementById("track-message");
+    const trackSummary = document.getElementById("track-summary");
+    const startButton = document.getElementById("start-button");
+    const stopButton = document.getElementById("stop-button");
+    const weatherButton = document.getElementById("weather-button");
+    const plannedDistanceInput = document.getElementById("planned-distance");
+    const elapsedElement = document.getElementById("elapsed-time");
+    const paceElement = document.getElementById("pace");
+    const remainingElement = document.getElementById("remaining-distance");
+    const arrivalElement = document.getElementById("arrival-time");
+    const routeMapElement = document.getElementById("route-map");
+    const mapPlaceholder = document.getElementById("map-placeholder");
+    const historyList = document.getElementById("history-list");
+    const historyMessage = document.getElementById("history-message");
+    const reminderInterval = document.getElementById("reminder-interval");
+    const reminderMessage = document.getElementById("reminder-message");
+    const shareMessage = document.getElementById("share-message");
+    let watchId = null;
+    let previousPosition = null;
+    let distanceInMeters = 0;
+    let previousAltitude = null;
+    let elevationGainMeters = 0;
+    let tripStartedAt = null;
+    let elapsedSeconds = 0;
+    let lastReminderAt = null;
+    let latestCoords = null;
+    let hasLocationFix = false;
+    let map = null;
+    let routeLine = null;
+    let currentMarker = null;
+    let tripHistory = [];
+
+    function initializeMap() {
+      if (!window.L) {
+        mapPlaceholder.textContent = "تعذّر تحميل الخريطة. تحقق من اتصال الإنترنت.";
+        return;
+      }
+      mapPlaceholder.remove();
+      map = L.map(routeMapElement, { scrollWheelZoom: false }).setView([20, 0], 2);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+      routeLine = L.polyline([], { color: "#2f664c", weight: 5, opacity: 0.85 }).addTo(map);
+    }
+
+    function formatDuration(seconds) {
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const remainder = seconds % 60;
+      return [hours, minutes, remainder].map((part) => String(part).padStart(2, "0")).join(":");
+    }
+
+    function updateTripStats() {
+      if (tripStartedAt !== null) {
+        elapsedSeconds = Math.floor((Date.now() - tripStartedAt) / 1000);
+      }
+      elapsedElement.textContent = formatDuration(elapsedSeconds);
+      const distanceInKm = distanceInMeters / 1000;
+      const secondsPerKm = distanceInKm > 0 ? elapsedSeconds / distanceInKm : null;
+      paceElement.textContent = secondsPerKm === null
+        ? "-- د/كم"
+        : `${(secondsPerKm / 60).toLocaleString("ar", { maximumFractionDigits: 1 })} د/كم`;
+
+      const plannedDistance = Number(plannedDistanceInput.value);
+      if (Number.isFinite(plannedDistance) && plannedDistance > 0) {
+        const remainingKm = Math.max(0, plannedDistance - distanceInKm);
+        remainingElement.textContent = `${remainingKm.toLocaleString("ar", { maximumFractionDigits: 1 })} كم`;
+        arrivalElement.textContent = secondsPerKm === null
+          ? "--:--"
+          : new Intl.DateTimeFormat("ar", { hour: "2-digit", minute: "2-digit" })
+            .format(new Date(Date.now() + remainingKm * secondsPerKm * 1000));
+      } else {
+        remainingElement.textContent = "-- كم";
+        arrivalElement.textContent = "--:--";
+      }
+    }
+
+    function resetRoute() {
+      distanceInMeters = 0;
+      elevationGainMeters = 0;
+      previousPosition = null;
+      previousAltitude = null;
+      latestCoords = null;
+      hasLocationFix = false;
+      altitudeElement.textContent = "--";
+      elevationGainElement.textContent = "0";
+      routeLine?.setLatLngs([]);
+      if (currentMarker) {
+        map.removeLayer(currentMarker);
+        currentMarker = null;
+      }
+      updateMetrics();
+      updateTripStats();
+    }
+
+    function loadHistory() {
+      try {
+        const stored = JSON.parse(localStorage.getItem("darb-hike-history") || "[]");
+        tripHistory = Array.isArray(stored) ? stored.filter((trip) =>
+          typeof trip.date === "string" &&
+          Number.isFinite(trip.distance) &&
+          Number.isFinite(trip.duration) &&
+          Number.isFinite(trip.calories) &&
+          Number.isFinite(trip.elevation)
+        ).slice(0, 20) : [];
+      } catch (error) {
+        historyMessage.textContent = "تعذّر تحميل سجل الرحلات من هذا المتصفح.";
+      }
+      renderHistory();
+    }
+
+    function renderHistory() {
+      historyList.replaceChildren();
+      if (tripHistory.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "history-empty";
+        empty.textContent = "ستظهر رحلاتك هنا بعد إنهائها.";
+        historyList.append(empty);
+        return;
+      }
+      for (const trip of tripHistory) {
+        const item = document.createElement("div");
+        item.className = "history-item";
+        const date = document.createElement("strong");
+        date.textContent = new Intl.DateTimeFormat("ar", {
+          day: "numeric", month: "short", year: "numeric"
+        }).format(new Date(trip.date));
+        const summary = document.createElement("span");
+        summary.textContent =
+          `${trip.distance.toLocaleString("ar", { maximumFractionDigits: 2 })} كم · ${formatDuration(trip.duration)} · ${trip.calories.toLocaleString("ar")} سعرة · صعود ${trip.elevation.toLocaleString("ar")} م`;
+        item.append(date, summary);
+        historyList.append(item);
+      }
+    }
+
+    function saveTrip() {
+      if (!hasLocationFix) return;
+      tripHistory.unshift({
+        date: new Date().toISOString(),
+        distance: Number((distanceInMeters / 1000).toFixed(2)),
+        duration: elapsedSeconds,
+        calories: Math.round(distanceInMeters / 1000 * 50),
+        elevation: Math.round(elevationGainMeters)
+      });
+      tripHistory = tripHistory.slice(0, 20);
+      try {
+        localStorage.setItem("darb-hike-history", JSON.stringify(tripHistory));
+        historyMessage.textContent = "تم حفظ ملخص الرحلة على هذا الجهاز.";
+      } catch (error) {
+        historyMessage.textContent = "تعذّر حفظ السجل. تحقق من مساحة التخزين في المتصفح.";
+      }
+      renderHistory();
+    }
+
+    function checkReminder() {
+      if (tripStartedAt === null || lastReminderAt === null) return;
+      const intervalMs = Number(reminderInterval.value) * 60 * 1000;
+      if (Date.now() - lastReminderAt >= intervalMs) {
+        reminderMessage.textContent = "حان وقت استراحة قصيرة وشرب الماء.";
+        lastReminderAt = Date.now();
+      }
+    }
+
+    function updateClock() {
+      const now = new Date();
+      clockElement.textContent = new Intl.DateTimeFormat("ar", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).format(now);
+      dateElement.textContent = new Intl.DateTimeFormat("ar", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      }).format(now);
+      todayElement.textContent = new Intl.DateTimeFormat("ar", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+      }).format(now);
+    }
+
+    function distanceBetween(first, second) {
+      const radians = (degrees) => degrees * Math.PI / 180;
+      const lat1 = radians(first.latitude);
+      const lat2 = radians(second.latitude);
+      const latDiff = radians(second.latitude - first.latitude);
+      const lonDiff = radians(second.longitude - first.longitude);
+      const a = Math.sin(latDiff / 2) ** 2 +
+        Math.cos(lat1) * Math.cos(lat2) * Math.sin(lonDiff / 2) ** 2;
+      return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function updateMetrics() {
+      distanceElement.textContent = (distanceInMeters / 1000).toFixed(2);
+      caloriesElement.textContent = Math.round(distanceInMeters / 1000 * 50).toLocaleString("ar");
+    }
+
+    function setTracking(active) {
+      startButton.disabled = active;
+      stopButton.disabled = !active;
+      startButton.style.opacity = active ? ".55" : "1";
+      stopButton.style.opacity = active ? "1" : ".55";
+    }
+
+    function handlePosition(position) {
+      const current = position.coords;
+      let shouldAddRoutePoint = !previousPosition;
+      if (previousPosition) {
+        const meters = distanceBetween(previousPosition, current);
+        if (meters > 1 && meters < 100) {
+          distanceInMeters += meters;
+          shouldAddRoutePoint = true;
+        }
+      }
+      latestCoords = { latitude: current.latitude, longitude: current.longitude };
+      hasLocationFix = true;
+      if (map && Number.isFinite(current.latitude) && Number.isFinite(current.longitude)) {
+        const latLng = [current.latitude, current.longitude];
+        if (!currentMarker) {
+          currentMarker = L.circleMarker(latLng, {
+            radius: 8, color: "#fffefa", weight: 3, fillColor: "#2f664c", fillOpacity: 1
+          }).addTo(map);
+          map.setView(latLng, 16);
+        } else {
+          currentMarker.setLatLng(latLng);
+          map.panTo(latLng);
+        }
+        if (shouldAddRoutePoint) routeLine.addLatLng(latLng);
+      }
+      let altitudeMessage = "الارتفاع غير متاح من جهازك";
+      if (Number.isFinite(current.altitude)) {
+        altitudeElement.textContent = Math.round(current.altitude).toLocaleString("ar");
+        if (previousAltitude !== null) {
+          const altitudeChange = current.altitude - previousAltitude;
+          if (altitudeChange > 2) elevationGainMeters += altitudeChange;
+        }
+        previousAltitude = current.altitude;
+        elevationGainElement.textContent = Math.round(elevationGainMeters).toLocaleString("ar");
+        altitudeMessage = `الارتفاع ${Math.round(current.altitude)} م · الصعود ${Math.round(elevationGainMeters)} م`;
+      } else {
+        altitudeElement.textContent = "--";
+        previousAltitude = null;
+      }
+      previousPosition = current;
+      updateMetrics();
+      updateTripStats();
+      trackMessage.textContent = `دقة الموقع: ${Math.round(current.accuracy)} متر · ${altitudeMessage}`;
+    }
+
+    function handleLocationError(error) {
+      const messages = {
+        1: "يلزم السماح بالوصول إلى الموقع لبدء التتبع.",
+        2: "تعذّر تحديد موقعك. تحقق من إعدادات الموقع وحاول مجددًا.",
+        3: "انتهت مهلة تحديد الموقع. حاول مجددًا."
+      };
+      trackMessage.textContent = messages[error.code] || "تعذّر الوصول إلى الموقع.";
+      trackSummary.textContent = "لم يبدأ التتبع. يمكنك المحاولة مرة أخرى.";
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+      if (tripStartedAt !== null) {
+        updateTripStats();
+        saveTrip();
+        tripStartedAt = null;
+      }
+      setTracking(false);
+    }
+
+    function startTracking() {
+      if (!("geolocation" in navigator)) {
+        trackMessage.textContent = "متصفحك لا يدعم تحديد الموقع.";
+        return;
+      }
+      trackMessage.textContent = "جارٍ تحديد موقعك…";
+      trackSummary.textContent = "يتم تسجيل المسافة أثناء الحركة.";
+      resetRoute();
+      elapsedSeconds = 0;
+      tripStartedAt = Date.now();
+      lastReminderAt = tripStartedAt;
+      reminderMessage.textContent = "ستظهر التذكيرات هنا أثناء الرحلة.";
+      updateTripStats();
+      setTracking(true);
+      watchId = navigator.geolocation.watchPosition(handlePosition, handleLocationError, {
+        enableHighAccuracy: true,
+        maximumAge: 3000,
+        timeout: 15000
+      });
+    }
+
+    function stopTracking() {
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+      previousPosition = null;
+      if (tripStartedAt !== null) {
+        updateTripStats();
+        saveTrip();
+        tripStartedAt = null;
+      }
+      setTracking(false);
+      trackSummary.textContent = `رحلة رائعة! قطعت ${distanceElement.textContent} كم خلال ${formatDuration(elapsedSeconds)}.`;
+      trackMessage.textContent = "تم إنهاء التتبع.";
+      reminderMessage.textContent = "تم إيقاف تذكيرات الرحلة.";
+    }
+
+    async function shareCurrentLocation() {
+      if (!latestCoords) {
+        shareMessage.textContent = "ابدأ التتبع أولًا للحصول على موقعك الحالي.";
+        return;
+      }
+      const { latitude, longitude } = latestCoords;
+      const url = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`;
+      const text = `موقعي الحالي في رحلة الهايكنج: ${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "موقعي في رحلة الهايكنج", text, url });
+          shareMessage.textContent = "تم فتح خيارات مشاركة موقعك.";
+          return;
+        }
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(`${text}\n${url}`);
+          shareMessage.textContent = "تم نسخ رابط موقعك.";
+          return;
+        }
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        shareMessage.textContent = "تعذّرت مشاركة الموقع. استخدم الرابط أدناه.";
+      }
+      shareMessage.replaceChildren();
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "افتح موقعك على الخريطة";
+      shareMessage.append(link);
+    }
+
+    const weatherDescriptions = {
+      0: "سماء صافية", 1: "صحو غالبًا", 2: "غائم جزئيًا", 3: "غائم",
+      45: "ضباب", 48: "ضباب متجمد", 51: "رذاذ خفيف", 53: "رذاذ",
+      55: "رذاذ كثيف", 61: "مطر خفيف", 63: "مطر", 65: "مطر غزير",
+      71: "ثلوج خفيفة", 73: "ثلوج", 75: "ثلوج كثيفة", 80: "زخات مطر",
+      81: "زخات مطر", 82: "زخات غزيرة", 95: "عاصفة رعدية",
+      96: "عاصفة مع برد", 99: "عاصفة شديدة"
+    };
+
+    async function loadWeather(latitude, longitude) {
+      document.getElementById("weather-status").textContent = "جارٍ تحميل حالة الطقس…";
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=auto`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`تعذّر تحميل الطقس (${response.status}).`);
+        const data = await response.json();
+        const current = data.current;
+        if (!current) throw new Error("بيانات الطقس غير متاحة لهذا الموقع.");
+        document.getElementById("temperature").textContent = `${Math.round(current.temperature_2m)}°`;
+        document.getElementById("weather-description").textContent =
+          weatherDescriptions[current.weather_code] || "حالة الطقس الحالية";
+        document.getElementById("humidity").textContent = `${current.relative_humidity_2m}%`;
+        document.getElementById("wind").textContent = `${Math.round(current.wind_speed_10m)} كم/س`;
+        document.getElementById("location").textContent = "موقعك الحالي";
+        document.getElementById("weather-status").textContent =
+          `المحسوسة ${Math.round(current.apparent_temperature)}° · بيانات مباشرة`;
+      } catch (error) {
+        document.getElementById("weather-status").textContent = error.message || "تعذّر تحميل الطقس. حاول مرة أخرى.";
+      }
+    }
+
+    function requestWeather() {
+      if (!("geolocation" in navigator)) {
+        document.getElementById("weather-status").textContent = "متصفحك لا يدعم تحديد الموقع.";
+        return;
+      }
+      weatherButton.disabled = true;
+      weatherButton.textContent = "جارٍ تحديد موقعك…";
+      navigator.geolocation.getCurrentPosition(
+        async ({ coords }) => {
+          await loadWeather(coords.latitude, coords.longitude);
+          weatherButton.disabled = false;
+          weatherButton.textContent = "تحديث الطقس";
+        },
+        (error) => {
+          const messages = {
+            1: "اسمح بالوصول إلى الموقع لعرض الطقس.",
+            2: "تعذّر تحديد موقعك. حاول مجددًا.",
+            3: "انتهت مهلة تحديد الموقع. حاول مجددًا."
+          };
+          document.getElementById("weather-status").textContent =
+            messages[error.code] || "تعذّر تحديد الموقع.";
+          weatherButton.disabled = false;
+          weatherButton.textContent = "حاول مرة أخرى";
+        },
+        { enableHighAccuracy: false, maximumAge: 300000, timeout: 15000 }
+      );
+    }
+
+    updateClock();
+    window.setInterval(updateClock, 1000);
+    window.setInterval(updateTripStats, 1000);
+    window.setInterval(checkReminder, 15000);
+    updateMetrics();
+    updateTripStats();
+    setTracking(false);
+    initializeMap();
+    loadHistory();
+    try {
+      plannedDistanceInput.value = localStorage.getItem("darb-planned-distance") || "";
+      reminderInterval.value = localStorage.getItem("darb-reminder-interval") || "30";
+      const checkedItems = JSON.parse(localStorage.getItem("darb-checklist") || "{}");
+      document.querySelectorAll("#checklist input[data-check]").forEach((input) => {
+        input.checked = checkedItems[input.dataset.check] === true;
+      });
+      updateTripStats();
+    } catch (error) {
+      historyMessage.textContent = "تعذّر تحميل الإعدادات المحفوظة من هذا المتصفح.";
+    }
+    startButton.addEventListener("click", startTracking);
+    stopButton.addEventListener("click", stopTracking);
+    weatherButton.addEventListener("click", requestWeather);
+    document.getElementById("share-location").addEventListener("click", shareCurrentLocation);
+    plannedDistanceInput.addEventListener("input", () => {
+      try {
+        localStorage.setItem("darb-planned-distance", plannedDistanceInput.value);
+      } catch (error) {
+        historyMessage.textContent = "تعذّر حفظ مسافة الرحلة المخططة.";
+      }
+      updateTripStats();
+    });
+    reminderInterval.addEventListener("change", () => {
+      try {
+        localStorage.setItem("darb-reminder-interval", reminderInterval.value);
+      } catch (error) {
+        reminderMessage.textContent = "تعذّر حفظ تفضيل التذكير.";
+      }
+    });
+    document.querySelectorAll("#checklist input[data-check]").forEach((input) => {
+      input.addEventListener("change", () => {
+        try {
+          const checkedItems = {};
+          document.querySelectorAll("#checklist input[data-check]").forEach((item) => {
+            checkedItems[item.dataset.check] = item.checked;
+          });
+          localStorage.setItem("darb-checklist", JSON.stringify(checkedItems));
+        } catch (error) {
+          historyMessage.textContent = "تعذّر حفظ قائمة التجهيزات.";
+        }
+      });
+    });
+    document.getElementById("clear-history").addEventListener("click", () => {
+      if (!window.confirm("هل تريد مسح سجل الرحلات المحفوظ على هذا الجهاز؟")) return;
+      try {
+        localStorage.removeItem("darb-hike-history");
+        tripHistory = [];
+        historyMessage.textContent = "تم مسح سجل الرحلات.";
+        renderHistory();
+      } catch (error) {
+        historyMessage.textContent = "تعذّر مسح سجل الرحلات من هذا المتصفح.";
+      }
+    });
+  </script>
+</body>
+</html>
